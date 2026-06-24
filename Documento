@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+ <meta charset="UTF-8">
+ <title>Controle de estoque</title>
+ <style>
+  body {
+   font-family:Arial;
+   margin:20px;
+   background: #f4f4f4;
+  }
+  h1 {
+   text-alig :center;
+  }
+
+  .container {
+    background: white;
+    pandding: 20px;
+    max-width:600px;
+    margin: auto;
+    border-radius: 10px;
+    box-shadow: 0 0 10px #ccc;
+}
+
+input {
+  padding: 8px;
+  margin: 5px;
+  width: calc(100% -20px);
+}
+
+button {
+ padding: 10px;
+ background:Green;
+ color:white;
+ border:none;
+ cursor:pointer;
+ width:100%;
+ margin-top:10px;
+}
+
+table {
+width: 100%; 
+margin-top: 20px;
+border-collapse: collapse
+}
+
+table, th, td {
+ border: 1px solid #ccc;
+ text-align: center; 
+}
+
+th,td {
+  padding: 10px
+}
+
+.delete {
+  background:red;
+  padding:5px; 
+  color: white; 
+  cursor: pointer; 
+  border: none;
+  } 
+ </style>
+</head>
+<body>
+
+<div class="container">
+ <h1>Controle do estoque</h1>
+
+<input type="text" id="produto" placeholder="Nome do produto">
+<input type="number" id="quantidade"placeholder="Quantidade">
+
+<button onclick="adicionarProduto()">Adicionar Produto</button>
+
+ <table>
+  <thead>
+   <tr>
+    <th>Produto</th>
+    <th>Produto</th>
+    <th>Quantidade</th>
+   </tr>Ação</th>
+  </thead>
+  <tbody id="tabelaEstoque"></tbody>
+ <table>
+</div>
+
+<script>
+let estoque = JSON.parse(localStorage.getltem("estoque")) || [];
+
+function salvar (){
+ localStorage.setltem("estoque", JSON.stringify(estoque));
+}
+
+function renderizar () {
+ let tabela = document.getElementById("tabelaEstoque")
+ tabela.innerHTML ="";
+
+ estoque.forEach((item, index) => {
+  tabela.innerHTML +='
+   <tr>
+    <td>${item.nome}</td>
+    <td>${item.quantidade}</td>
+    <td><button class="delete" onclick="remover(${index})">X</button></td>
+   </tr>
+  ';
+ });
+}
+
+ function adicionarProduto(){
+   let nome = document.getElementById("produto").value;
+   let quantidade = document.getElementById("quantidade").value;
+
+if (nome===""||quantidade===""){
+   alert("Preencha todos os campos!");
+   return;
+}
+
+ estoque.push({nome, quantidade});
+ salvar();
+ renderizar();
+
+ document.getElementById("produto").value ="";
+ document.getElementById("quantidade").value="";
+}
+
+function remover(index) {
