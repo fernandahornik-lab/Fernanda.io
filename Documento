@@ -124,3 +124,12 @@ if (nome===""||quantidade===""){
 }
 
 function remover(index) {
+ estoque.splice(index, 1);
+ salvar();
+}
+
+renderizar();
+</script>
+
+</body>
+</html>
